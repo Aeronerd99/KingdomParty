@@ -1,0 +1,17 @@
+{
+  "name": "@kingdom-party/game-potion-panic",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@kingdom-party/sdk": "workspace:*",
+    "@kingdom-party/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "react": "catalog:"
+  }
+}

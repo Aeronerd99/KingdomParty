@@ -1,0 +1,311 @@
+/* Frames are drawn as four blocks, which leaves the corners out as in old games. */
+.kp-button,
+.kp-choice {
+  min-height: 3rem;
+  margin: 4px;
+  padding: 0.5rem;
+  border: 0;
+  background: var(--parchment);
+  box-shadow:
+    0 -4px var(--ink),
+    0 4px var(--ink),
+    -4px 0 var(--ink),
+    4px 0 var(--ink),
+    inset 0 -4px var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  /* A double tap should not zoom the page. */
+  touch-action: manipulation;
+}
+.kp-button {
+  font-family: var(--font-heading);
+  font-size: 1.125em;
+  padding: 0.5rem 1rem;
+}
+.kp-main {
+  background: var(--wood);
+  color: var(--parchment);
+}
+.kp-danger {
+  background: var(--crimson);
+  color: var(--parchment);
+}
+.kp-button:active:not(:disabled),
+.kp-choice:active:not(:disabled) {
+  translate: 0 2px;
+}
+.kp-main,
+.kp-danger,
+.kp-choice[aria-pressed='true'] {
+  box-shadow:
+    0 -4px var(--ink),
+    0 4px var(--ink),
+    -4px 0 var(--ink),
+    4px 0 var(--ink),
+    inset 0 0 0 3px var(--gold);
+}
+.kp-button:disabled,
+.kp-choice:disabled {
+  background: var(--stone);
+  box-shadow:
+    0 -4px var(--stone),
+    0 4px var(--stone),
+    -4px 0 var(--stone),
+    4px 0 var(--stone);
+  color: var(--parchment);
+  cursor: default;
+}
+.kp-choice[aria-pressed='true'] {
+  background: var(--forest);
+  color: var(--parchment);
+}
+.kp-button:focus-visible,
+.kp-choice:focus-visible {
+  outline: 3px solid var(--crimson);
+  outline-offset: 5px;
+}
+.kp-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.25rem;
+  margin: 0.5rem 0;
+}
+/* Equal columns, however many there are. */
+.kp-compact {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: 0.25rem 0;
+}
+.kp-compact .kp-choice {
+  padding: 0.25rem;
+}
+.kp-character {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+/*
+ * One frame of a sheet of seven. --px is how many screen pixels one pixel of art takes,
+ * always a whole number. By default only head and shoulders show, which fits a line of text.
+ */
+.kp-sprite {
+  --px: 1;
+  --frame: 0;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: calc(52px * var(--px));
+  height: calc(44px * var(--px));
+  background-color: var(--wood);
+  background-position: calc((var(--frame) * -64px - 6px) * var(--px)) 0;
+  background-size: calc(448px * var(--px)) auto;
+  background-repeat: no-repeat;
+  color: var(--parchment);
+  font-weight: bold;
+  image-rendering: pixelated;
+}
+.kp-full,
+.kp-lineup .kp-sprite {
+  height: calc(64px * var(--px));
+  animation: kp-breathe 1.6s step-end infinite;
+}
+.kp-sprite.kp-cheer {
+  --frame: 3;
+  animation: kp-cheer 0.7s step-end infinite;
+}
+.kp-sprite.kp-sad {
+  --frame: 4;
+  animation: none;
+}
+.kp-sprite.kp-act {
+  --frame: 5;
+  animation: none;
+}
+.kp-sprite.kp-out {
+  --frame: 6;
+  animation: none;
+}
+/* On top of whatever the character wears. --crown-y is how far down it sits, in pixels of art. */
+.kp-crowned {
+  position: relative;
+}
+.kp-crowned::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--crown-y, 0) * 1px * var(--px));
+  left: calc(16px * var(--px));
+  width: calc(20px * var(--px));
+  height: calc(19px * var(--px));
+  background: var(--leader-crown) 0 0 / 100% 100% no-repeat;
+}
+.kp-out::after {
+  display: none;
+}
+/* On the way somewhere, using the second sheet. */
+.kp-sprite.kp-walk {
+  background-image: var(--walk);
+  background-size: calc(512px * var(--px)) auto;
+  animation: kp-walk 0.64s steps(8) infinite;
+}
+.kp-sprite:is(.kp-right, .kp-left) {
+  background-position-y: calc(-64px * var(--px));
+}
+.kp-sprite.kp-left {
+  scale: -1 1;
+}
+@keyframes kp-walk {
+  from {
+    background-position-x: calc(-6px * var(--px));
+  }
+  to {
+    background-position-x: calc(-518px * var(--px));
+  }
+}
+/* step-end changes the picture twice a cycle. Anything smoother works on every screen refresh. */
+@keyframes kp-breathe {
+  0% {
+    background-position-x: calc(-6px * var(--px));
+  }
+  50% {
+    background-position-x: calc(-70px * var(--px));
+  }
+}
+@keyframes kp-cheer {
+  0% {
+    background-position-x: calc(-134px * var(--px));
+  }
+  50% {
+    background-position-x: calc(-198px * var(--px));
+  }
+}
+.kp-lineup {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+.kp-lineup > li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 6rem;
+}
+/* So that neighbors do not breathe in step. */
+.kp-lineup > li:nth-child(3n) .kp-sprite {
+  animation-delay: -0.5s;
+}
+.kp-lineup > li:nth-child(3n + 1) .kp-sprite {
+  animation-delay: -1.1s;
+}
+.kp-plate {
+  font-size: 0.95em;
+  display: grid;
+  max-width: 100%;
+  padding: 0 0.35rem;
+  background: var(--ink);
+  color: var(--parchment);
+  line-height: 1.25;
+  text-align: center;
+}
+.kp-name {
+  overflow-wrap: anywhere;
+}
+/* Only the picture: a faded name would be hard to read. */
+.kp-faded .kp-sprite {
+  opacity: 0.4;
+}
+.kp-entry {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+.kp-entry input {
+  min-height: 3rem;
+  padding: 0 0.75rem;
+  border: 4px solid var(--ink);
+  background: var(--parchment);
+  color: var(--ink);
+  /* Below 16px, phones zoom in when the field is tapped. */
+  font: inherit;
+  font-size: max(1rem, 16px);
+}
+.kp-countdown {
+  margin: 0.25rem 0;
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: bold;
+}
+.kp-urgent {
+  color: var(--crimson);
+  text-decoration: underline;
+  animation: kp-tick 1s infinite;
+}
+@keyframes kp-tick {
+  20% {
+    opacity: 0.55;
+  }
+}
+.kp-meter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: 0.5rem 0;
+}
+.kp-meter progress {
+  width: 100%;
+  height: 1.25rem;
+  accent-color: var(--forest);
+}
+.kp-meter-danger progress {
+  accent-color: var(--crimson);
+}
+.kp-card,
+.kp-reveal {
+  margin: 0.75rem 4px;
+  padding: 1rem;
+  background: var(--parchment);
+  box-shadow:
+    0 -4px var(--ink),
+    0 4px var(--ink),
+    -4px 0 var(--ink),
+    4px 0 var(--ink),
+    inset 0 0 0 4px var(--gold);
+}
+.kp-card > :first-child,
+.kp-reveal > :first-child {
+  margin-top: 0;
+}
+.kp-narration {
+  font-size: 1.25em;
+  font-style: italic;
+}
+.kp-scores {
+  width: 100%;
+  border-collapse: collapse;
+}
+.kp-scores caption {
+  font-weight: bold;
+}
+.kp-scores th {
+  text-align: left;
+}
+.kp-scores td {
+  text-align: right;
+}
+.kp-scores tr {
+  border-top: 1px solid var(--ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .kp-sprite,
+  .kp-lineup .kp-sprite,
+  .kp-sprite.kp-cheer,
+  .kp-urgent {
+    animation: none;
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "roles": [
+    "Welcome to the village. Look at your card, and let nobody else see it.",
+    "Every villager has a secret. Learn yours now, and keep it.",
+    "The fire is lit and the doors are open. Find out who you are tonight.",
+    "Strangers and neighbors share this table. Check which one you are.",
+    "A quiet village, or so it seems. Read your card and remember your part."
+  ],
+  "choices": [
+    "Night falls. Everyone, make your choice in silence.",
+    "The lanterns go out one by one. Choose, and say nothing.",
+    "The moon climbs over the rooftops. Every hand has something to decide.",
+    "Doors are locked and curtains drawn. Make your choice.",
+    "The village sleeps badly tonight. Pick a name and keep it to yourself."
+  ],
+  "responses": [
+    "The night is not over yet. One more question for everyone.",
+    "Something creaks in the dark. Answer once more.",
+    "The clock strikes three. There is one more choice to make.",
+    "A cloud covers the moon. Everybody has one last answer to give.",
+    "Dawn is still an hour away. Look at your screen once more."
+  ],
+  "dawn-quiet": [
+    "The sun rises, and every bed was slept in. Nobody died.",
+    "Morning comes, and the whole village answers the bell.",
+    "Bread is baking and nobody is missing. A lucky night.",
+    "The rooster crows over a village with no one to mourn.",
+    "Doors open, one after another, until all are accounted for."
+  ],
+  "dawn-deaths": [
+    "The sun rises, but not for {names}.",
+    "Morning comes, and the bell rings for {names}.",
+    "Breakfast grows cold for {names}, who will not be coming.",
+    "The village wakes. {names} did not live to see the day.",
+    "A knock on the door goes unanswered. The night took {names}."
+  ],
+  "shot": [
+    "{names} falls, but the hunter's bow is already drawn.",
+    "With one last breath, {names} reaches for an arrow.",
+    "Nobody move. {names} was a hunter, and has one shot left.",
+    "{names} will not go alone, if the aim is true.",
+    "An arrow is on the string. {names} is choosing a target."
+  ],
+  "discussion": [
+    "Somebody here is lying. Talk it over.",
+    "The village gathers in the square. Who will speak first?",
+    "Look around you. One of these faces is a mask.",
+    "Accuse, defend, and listen well. The day is short.",
+    "The well, the mill, the forest path. Where was everyone last night?"
+  ],
+  "vote": [
+    "The talking is over. Cast your vote.",
+    "The bell rings for judgment. Who must go?",
+    "Point your finger now, in secret. The count comes after.",
+    "Every vote weighs the same. Make yours.",
+    "The village must decide. Vote, or let the moment pass."
+  ],
+  "verdict-out": [
+    "The village has spoken. {names} must go.",
+    "The votes are counted, and they name {names}.",
+    "The gate closes behind {names}.",
+    "It is decided. {names} will see no more nights here.",
+    "All eyes turn to {names}. There is no appeal."
+  ],
+  "verdict-nobody": [
+    "The village cannot agree. Nobody leaves today.",
+    "The votes are counted, and they settle nothing.",
+    "The crowd drifts home. Everyone stays, for better or worse.",
+    "No name stands above the rest. The day ends without a verdict.",
+    "Doubt wins the day. Nobody is sent away."
+  ],
+  "village-wins": [
+    "The last howl has faded. The village wins.",
+    "No wolf is left. The village can sleep again.",
+    "The masks are off and the danger is gone. Victory for the village.",
+    "The forest is only a forest once more. The village has won.",
+    "It is over. The wolves are gone, and the village endures."
+  ],
+  "wolves-win": [
+    "There are too few left to stop them. The wolves win.",
+    "The masks come off, and the teeth come out. Victory for the wolves.",
+    "Tonight the howling comes from inside the village. The wolves have won.",
+    "The lanterns stay dark. The village belongs to the wolves.",
+    "Nobody is left to ring the bell. The wolves win."
+  ]
+}

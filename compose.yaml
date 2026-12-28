@@ -1,0 +1,19 @@
+services:
+  kingdom-party:
+    # `docker compose pull` fetches the published image; `up --build` builds it from this folder.
+    build: .
+    image: ghcr.io/aeronerd99/kingdom-party
+    init: true
+    restart: unless-stopped
+    ports:
+      - '8080:8080'
+    environment:
+      # The address phones use, such as http://192.168.1.20:8080. Set it in a file named .env.
+      PUBLIC_URL: ${PUBLIC_URL:-}
+    volumes:
+      - data:/data
+      # Put .kpgame files in this folder, then restart.
+      - ./installed-games:/games:ro
+
+volumes:
+  data:

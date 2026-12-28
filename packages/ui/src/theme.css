@@ -1,0 +1,14 @@
+/* Everything a page needs. Another set of art replaces only pack.css and the assets folder. */
+@import '@fontsource-variable/nunito/index.css';
+@import './tokens.css';
+@import './components.css';
+@import './pack.css';
+
+/* Drawn small for its size, so it is enlarged to match the body font. It has one weight. */
+@font-face {
+  font-family: 'Jersey 15';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('@fontsource/jersey-15/files/jersey-15-latin-400-normal.woff2') format('woff2');
+  size-adjust: 125%;
+}

@@ -1,0 +1,28 @@
+{
+  "name": "@kingdom-party/harness",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p . && tsc -p template",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@kingdom-party/sdk": "workspace:*",
+    "@kingdom-party/server": "workspace:*",
+    "@kingdom-party/ui": "workspace:*",
+    "fflate": "catalog:",
+    "vite": "catalog:",
+    "react": "catalog:"
+  },
+  "devDependencies": {
+    "@types/ws": "catalog:",
+    "ws": "catalog:",
+    "@types/node": "catalog:",
+    "@playwright/test": "catalog:",
+    "@types/react": "catalog:"
+  }
+}

@@ -1,0 +1,32 @@
+name: Bug report
+description: Something did not work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, and what did you expect instead?
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Which game, and how many players?
+      placeholder: Werewolf, 6 players
+  - type: input
+    id: devices
+    attributes:
+      label: Which device and browser showed the problem?
+      placeholder: iPhone with Safari
+  - type: input
+    id: server
+    attributes:
+      label: What runs the server?
+      placeholder: Windows 11 with Docker Desktop
+  - type: textarea
+    id: log
+    attributes:
+      label: Server log, if you have it
+      description: From `docker logs kingdom-party`. It may contain players’ names, so check it before posting.
+      render: text

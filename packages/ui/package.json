@@ -1,0 +1,28 @@
+{
+  "name": "@kingdom-party/ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./sounds": "./src/sounds.ts",
+    "./theme.css": "./src/theme.css",
+    "./CREDITS.md": "./assets/CREDITS.md",
+    "./sounds/CREDITS.md": "./assets/sounds/CREDITS.md"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@fontsource-variable/nunito": "catalog:",
+    "@fontsource/jersey-15": "catalog:",
+    "@kingdom-party/sdk": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "catalog:"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "react": "catalog:"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@kingdom-party/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./games": "./src/games.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@fastify/static": "catalog:",
+    "fastify": "catalog:",
+    "@kingdom-party/engine": "workspace:*",
+    "@kingdom-party/sdk": "workspace:*",
+    "ws": "catalog:",
+    "zod": "catalog:",
+    "fflate": "catalog:",
+    "semver": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/ws": "catalog:",
+    "@types/semver": "catalog:"
+  }
+}

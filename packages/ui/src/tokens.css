@@ -1,0 +1,14 @@
+/* Names are permanent. See docs/THEME.md before changing a value. */
+:root {
+  --parchment: #fff1d0;
+  --panel: #f4d68d;
+  --ink: #3b2f1f;
+  --crimson: #a52d2d;
+  --gold: #d99a38;
+  --forest: #4f6634;
+  --night: #2e4a8a;
+  --stone: #6b5a48;
+  --wood: #8c5a2b;
+  --font-heading: 'Jersey 15', 'Nunito Variable', system-ui, sans-serif;
+  --font-body: 'Nunito Variable', system-ui, sans-serif;
+}

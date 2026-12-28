@@ -1,0 +1,402 @@
+* {
+  box-sizing: border-box;
+}
+/* The scene behind everything: 640 by 360, enlarged by a whole number so that it covers the page. */
+html {
+  --zoom: 1;
+  background: var(--ink);
+}
+@media (min-width: 641px), (min-height: 361px) {
+  html {
+    --zoom: 2;
+  }
+}
+@media (min-width: 1281px), (min-height: 721px) {
+  html {
+    --zoom: 3;
+  }
+}
+@media (min-width: 1921px), (min-height: 1081px) {
+  html {
+    --zoom: 4;
+  }
+}
+@media (min-width: 2561px), (min-height: 1441px) {
+  html {
+    --zoom: 6;
+  }
+}
+html::before {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background: var(--scene) center bottom / calc(640px * var(--zoom)) auto no-repeat;
+  image-rendering: pixelated;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: 1.4;
+}
+h1,
+h2,
+h3,
+summary {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+}
+h2 {
+  color: var(--crimson);
+}
+a {
+  color: inherit;
+}
+/* A painted wooden sign. */
+.title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.3em;
+  width: fit-content;
+  margin: 1.25rem auto 1rem;
+  padding: 0.12em 0.5em 0.18em;
+  background: var(--wood);
+  box-shadow:
+    0 -4px var(--ink),
+    0 4px var(--ink),
+    -4px 0 var(--ink),
+    4px 0 var(--ink),
+    inset 0 0 0 4px var(--gold);
+  color: var(--panel);
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  line-height: 1;
+  text-shadow:
+    0 0.05em var(--ink),
+    0.05em 0 var(--ink),
+    -0.05em 0 var(--ink),
+    0 -0.05em var(--ink);
+}
+.title::before {
+  content: '';
+  width: 0.9em;
+  height: 0.9em;
+  background: var(--crown) center / contain no-repeat;
+}
+main,
+aside {
+  max-width: 40rem;
+  margin: 0.75rem auto;
+  padding: 1rem;
+  background: var(--parchment);
+  box-shadow:
+    0 -4px var(--ink),
+    0 4px var(--ink),
+    -4px 0 var(--ink),
+    4px 0 var(--ink),
+    inset 0 0 0 4px var(--gold);
+}
+/* On a phone, some of the scene stays visible around the panel. */
+@media (max-width: 42rem) {
+  main,
+  aside {
+    margin: 0.75rem;
+  }
+}
+main > :first-child,
+aside > :first-child {
+  margin-top: 0;
+}
+aside {
+  background: var(--panel);
+}
+.host {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+.host > main,
+.host > aside {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+.host > .title {
+  grid-column: 1 / -1;
+  margin: 0 auto;
+}
+@media (max-width: 45rem) {
+  .host {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.display {
+  max-width: 70rem;
+  font-size: 1.5rem;
+}
+/* On the shared screen, characters stand in the scene, below the panel. */
+.display .kp-lineup {
+  position: fixed;
+  right: 0;
+  bottom: 0.5rem;
+  left: 0;
+  margin: 0;
+}
+.display .kp-lineup > li {
+  width: calc(52px * var(--zoom));
+  font-size: 1.25rem;
+}
+.display .kp-lineup .kp-sprite {
+  --px: var(--zoom);
+}
+.display:has(.kp-lineup) {
+  max-height: calc(100vh - 64px * var(--zoom) - 7rem);
+  overflow-y: auto;
+}
+/* Smaller characters when more than ten would not fit side by side. */
+.display .kp-lineup:has(> :nth-child(11)) {
+  --zoom: 2;
+}
+/* A game's own figures, such as a monster. */
+.display .kp-full {
+  --px: 2;
+}
+.display .kp-countdown {
+  font-size: 3.5rem;
+  line-height: 1;
+}
+/* The characters it introduces have left the panel. */
+.display h3:has(+ .kp-lineup) {
+  display: none;
+}
+/* Without a code to join by, only the characters are left. */
+.lobby:not(:has(> .join, > .notice, > p)) {
+  visibility: hidden;
+}
+.lobby .kp-lineup {
+  /* Behind the panel, so that whoever comes up the path appears from below it. */
+  z-index: -1;
+  visibility: visible;
+}
+.lobby .arriving {
+  position: relative;
+  z-index: -1;
+}
+/* The name follows once they stand still, and nobody is in front of it. */
+.lobby .arriving .kp-plate {
+  opacity: 0;
+}
+.lobby {
+  width: fit-content;
+  text-align: center;
+}
+.lobby .join {
+  display: grid;
+  justify-items: center;
+}
+.cast {
+  grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+}
+.cast .kp-character {
+  flex-direction: column;
+  gap: 0;
+}
+.cast .kp-choice {
+  padding: 0.25rem;
+}
+.cast .kp-sprite {
+  height: 64px;
+}
+.banner {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  background: var(--ink);
+  color: var(--parchment);
+}
+.me {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.25rem 1rem;
+  background: var(--ink);
+  box-shadow: 0 4px var(--ink);
+  color: var(--parchment);
+}
+/* Room for the crown on top of a tall hat. */
+.me:has(.kp-crowned) {
+  padding-top: 0.9rem;
+}
+.volume {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  align-items: center;
+  min-height: 3rem;
+}
+.volume input {
+  width: 100%;
+  accent-color: var(--wood);
+}
+/* On the shared screen, in the corner of the lobby and right below the panel of a game. */
+.display ~ .sound {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  max-width: 16rem;
+  margin: 1rem auto;
+}
+.lobby ~ .sound {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  margin: 0;
+}
+.display ~ .sound details {
+  padding: 0 0.75rem;
+  background: var(--parchment);
+  box-shadow: 0 0 0 4px var(--ink);
+}
+.display ~ .sound details[open] {
+  padding-bottom: 0.75rem;
+}
+/* Over the scene and the characters, and under every panel. Drawn by Snow.tsx. */
+.snow {
+  position: fixed;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+/* Drawn by effects.ts. */
+.effect {
+  position: fixed;
+  z-index: 3;
+  pointer-events: none;
+}
+.game-card {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: 0.75rem;
+  align-items: center;
+}
+.game-icon {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  padding: 0.4rem;
+  background: var(--ink);
+  box-shadow: inset 0 0 0 3px var(--gold);
+  color: var(--panel);
+  font-family: var(--font-heading);
+  font-size: 2rem;
+}
+.game-icon img {
+  width: 100%;
+  height: 100%;
+}
+.game-card strong {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+}
+.credits {
+  max-height: 20rem;
+  overflow-y: auto;
+  font-size: 0.8rem;
+}
+.notice {
+  padding: 0.5rem 1rem;
+  border: 4px solid var(--crimson);
+}
+.plain {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.plain > li {
+  margin: 0.5rem 0;
+}
+.party > li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+.wide {
+  width: calc(100% - 8px);
+  text-align: left;
+}
+.stack {
+  display: grid;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.field {
+  display: grid;
+  gap: 0.25rem;
+}
+.field input,
+.field select {
+  min-height: 3rem;
+  padding: 0 0.75rem;
+  border: 4px solid var(--ink);
+  background: var(--parchment);
+  color: var(--ink);
+  font: inherit;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+}
+.check input {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+summary {
+  padding: 0.75rem 0;
+  cursor: pointer;
+}
+.controls,
+.confirm {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.qr {
+  display: block;
+  width: 100%;
+  max-width: 16rem;
+}
+.dev {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: var(--stone);
+}
+.dev iframe {
+  width: 100%;
+  height: 36rem;
+  border: 0;
+  background: var(--parchment);
+}
+.dev-host {
+  grid-column: 1 / -1;
+}
+pre {
+  overflow-x: auto;
+  white-space: pre-wrap;
+}

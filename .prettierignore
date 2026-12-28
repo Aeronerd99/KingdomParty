@@ -1,0 +1,6 @@
+pnpm-lock.yaml
+dist/
+# Hand-written
+docs/THEME.md
+test-results/
+data/

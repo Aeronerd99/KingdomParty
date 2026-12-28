@@ -1,0 +1,137 @@
+/* --walk is a second sheet: eight steps towards us, and eight to the right below them.
+   --crown-y is how far down the leader's crown sits, for those with a hat, big hair or short legs.
+   --gate is where people enter a scene: in the middle, this many pixels of art from the bottom. */
+/* Which picture belongs to each name. A name without one keeps its placeholder. */
+.kp-sprite-knight {
+  background-image: url('../assets/characters/knight.png');
+  --walk: url('../assets/characters/knight-walk.png');
+  --crown-y: -11;
+}
+.kp-sprite-mage {
+  background-image: url('../assets/characters/mage.png');
+  --walk: url('../assets/characters/mage-walk.png');
+  --crown-y: -11;
+}
+.kp-sprite-bard {
+  background-image: url('../assets/characters/bard.png');
+  --walk: url('../assets/characters/bard-walk.png');
+  --crown-y: -8;
+}
+.kp-sprite-rogue {
+  background-image: url('../assets/characters/rogue.png');
+  --walk: url('../assets/characters/rogue-walk.png');
+  --crown-y: -3;
+}
+.kp-sprite-blacksmith {
+  background-image: url('../assets/characters/blacksmith.png');
+  --walk: url('../assets/characters/blacksmith-walk.png');
+}
+.kp-sprite-jester {
+  background-image: url('../assets/characters/jester.png');
+  --walk: url('../assets/characters/jester-walk.png');
+  --crown-y: -8;
+}
+.kp-sprite-squire {
+  background-image: url('../assets/characters/squire.png');
+  --walk: url('../assets/characters/squire-walk.png');
+}
+.kp-sprite-monk {
+  background-image: url('../assets/characters/monk.png');
+  --walk: url('../assets/characters/monk-walk.png');
+}
+.kp-sprite-orc {
+  background-image: url('../assets/characters/orc.png');
+  --walk: url('../assets/characters/orc-walk.png');
+  --crown-y: -5;
+}
+.kp-sprite-elf {
+  background-image: url('../assets/characters/elf.png');
+  --walk: url('../assets/characters/elf-walk.png');
+}
+.kp-sprite-assassin {
+  background-image: url('../assets/characters/assassin.png');
+  --walk: url('../assets/characters/assassin-walk.png');
+  --crown-y: -3;
+}
+.kp-sprite-dwarf {
+  background-image: url('../assets/characters/dwarf.png');
+  --walk: url('../assets/characters/dwarf-walk.png');
+  --crown-y: 2;
+}
+.kp-sprite-goblin {
+  background-image: url('../assets/characters/goblin.png');
+  --walk: url('../assets/characters/goblin-walk.png');
+  --crown-y: 8;
+}
+.kp-sprite-vampire {
+  background-image: url('../assets/characters/vampire.png');
+  --walk: url('../assets/characters/vampire-walk.png');
+}
+.kp-sprite-alchemist {
+  background-image: url('../assets/characters/alchemist.png');
+  --walk: url('../assets/characters/alchemist-walk.png');
+  --crown-y: -3;
+}
+:is(
+  .kp-sprite-knight,
+  .kp-sprite-mage,
+  .kp-sprite-bard,
+  .kp-sprite-rogue,
+  .kp-sprite-blacksmith,
+  .kp-sprite-jester,
+  .kp-sprite-squire,
+  .kp-sprite-monk,
+  .kp-sprite-orc,
+  .kp-sprite-elf,
+  .kp-sprite-assassin,
+  .kp-sprite-dwarf,
+  .kp-sprite-goblin,
+  .kp-sprite-vampire,
+  .kp-sprite-alchemist
+) {
+  background-color: transparent;
+  color: transparent;
+}
+[data-scene='kingdom-day'] {
+  --scene: url('../assets/scenes/kingdom-day.png');
+  --gate: 108;
+}
+[data-scene='kingdom-night'] {
+  --scene: url('../assets/scenes/kingdom-night.png');
+  --gate: 108;
+}
+[data-scene='kingdom-winter'] {
+  --scene: url('../assets/scenes/kingdom-winter.png');
+  --gate: 108;
+}
+[data-scene='castle-hall'] {
+  --scene: url('../assets/scenes/castle-hall.png');
+}
+[data-scene='castle-gate'] {
+  --scene: url('../assets/scenes/castle-gate.png');
+}
+[data-scene='castle-garden'] {
+  --scene: url('../assets/scenes/castle-garden.png');
+}
+[data-scene='treasury'] {
+  --scene: url('../assets/scenes/treasury.png');
+}
+[data-scene='day-village'] {
+  --scene: url('../assets/scenes/day-village.png');
+}
+[data-scene='night-village'] {
+  --scene: url('../assets/scenes/night-village.png');
+}
+[data-scene='tavern'] {
+  --scene: url('../assets/scenes/tavern.png');
+}
+[data-scene='dungeon'] {
+  --scene: url('../assets/scenes/dungeon.png');
+}
+[data-scene='forest-camp'] {
+  --scene: url('../assets/scenes/forest-camp.png');
+}
+:root {
+  --crown: url('../assets/crown.svg');
+  --leader-crown: url('../assets/leader-crown.png');
+}
